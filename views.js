@@ -2,6 +2,8 @@
 const C = require('./content');
 const { office, pay, areas, vehicles, availability, statuses, copy } = C;
 
+const NOINDEX = process.env.DEMO_NOINDEX === '1';
+
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -51,6 +53,7 @@ function layout({ title, desc, body, active = '', bodyClass = '', head = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">

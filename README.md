@@ -18,6 +18,7 @@ npm start          # http://localhost:3000
 | `PORT` | `3000` | البورت |
 | `ADMIN_TOKEN` | `abad-admin` | كلمة سر لوحة المكتب — **لازم تتغير قبل النشر** |
 | `DATA_DIR` | `./data` | مكان ملف الداتابيز `leads.db` |
+| `DEMO_NOINDEX` | `0` | لو `1` بيضيف `noindex` و`robots.txt` بيقفل الفهرسة — للنسخة التجريبية بس |
 | `SESSION_SECRET` | مشتق من التوكن | توقيع كوكي الدخول |
 
 ## الصفحات

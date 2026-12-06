@@ -181,6 +181,10 @@ const server = http.createServer(async (req, res) => {
       return fs.createReadStream(file).pipe(res);
     }
 
+    if (p === '/robots.txt') {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(process.env.DEMO_NOINDEX === '1' ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+    }
     if (p === '/health') return json(res, 200, { ok: true, leads: db.prepare('SELECT count(*) c FROM leads').get().c });
 
     /* landing + jobs */
