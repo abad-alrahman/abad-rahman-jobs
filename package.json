@@ -1,0 +1,13 @@
+{
+  "name": "abad-rahman-jobs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "موقع تقديم على وظيفة مناديب التوصيل — مكتب عباد الرحمن (فرونت + باك إند، بدون مكتبات خارجية)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings --experimental-sqlite server.js",
+    "dev": "node --no-warnings --experimental-sqlite --watch server.js"
+  },
+  "engines": { "node": ">=22.5" },
+  "license": "UNLICENSED"
+}
